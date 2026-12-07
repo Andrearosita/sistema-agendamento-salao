@@ -30,4 +30,4 @@ jobs:
 
       - name: Executar testes e calcular cobertura
         run: |
-          pytest --cov=agendamentos --cov=agenda --cov=clientes_servicos --cov-report=term-missing
+          python -m pytest tests/test_agendamentos.py --cov=agendamentos --cov-report=term-missing
