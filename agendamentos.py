@@ -1,8 +1,13 @@
 agendamentos = []
 
 def cadastrar_agendamento(cliente, servico, data, horario, profissional):
-    if not all([cliente, servico, data, horario, profissional]):
-        raise ValueError("Preencha todos os campos do agendamento.")
+    campos = (cliente, servico, data, horario, profissional)
+
+    if not all(
+        isinstance(campo, str) and campo.strip()
+        for campo in campos
+    ):
+        raise ValueError("Preencha todos os campos corretamente.")
 
     for agendamento in agendamentos:
         if (
